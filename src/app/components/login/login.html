@@ -1,0 +1,30 @@
+<p> Login</p>
+<form [formGroup]="loginFormGroup" (ngSubmit)="login()" class="login-container">
+  <div>
+    <label> Username : </label>
+      <input formControlName="username" type="text"/>
+      <!-- ================ Verif si il y a des erreurs USERNAME ==================-->
+      @if (getFieldErrors("username").length > 0) {
+        <div class="alert">
+          @for (error of getFieldErrors("username"); track error) {
+            <div>{{ error }}</div>
+          }
+      </div>
+      }
+  </div>
+  <div>
+     <label> Password  : </label>
+      <input formControlName="password" type="password" />
+      <!-- ================ Verif si il y a des erreurs  PASSWORD ==============-->
+      @if (getFieldErrors("password").length > 0) {
+        <div class="alert">
+          @for (error of getFieldErrors("password"); track error) {
+            <div>{{ error }}</div>
+          }
+        </div>
+      }
+  </div>
+  <br>
+  <button type="submit">Se connecter</button>
+</form>
+

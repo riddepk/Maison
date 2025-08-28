@@ -1,0 +1,12 @@
+@keyframes anim {
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+li {
+    animation: anim 1s ease forwards;
+}
+
+th,td {
+    padding: 10px 20px;
+}

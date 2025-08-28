@@ -1,0 +1,26 @@
+<header>
+  <div class="btn-menu" [ngClass]="{ close: !open }" (click)="clickHandler()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  IOT Dashboard
+  <div></div>
+</header>
+<div id="main-container">
+  <!-- @if(open) { -->
+  <nav [ngClass]="{ menuOpen: open }">
+    <ul>
+      @for(l of links; track l.title) {
+      <li>
+        <a [routerLink]="l.path" routerLinkActive="active">{{ l.title }}</a>
+      </li>
+      }
+    </ul>
+  </nav>
+  <!-- } -->
+  <main>
+    <app-toast-emergency />
+    <router-outlet></router-outlet>
+  </main>
+</div>
